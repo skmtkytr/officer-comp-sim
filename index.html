@@ -69,35 +69,54 @@
   .optimal-badge { display: inline-block; background: var(--green); color: var(--bg); font-size: 0.6rem; font-weight: 700; padding: 1px 6px; border-radius: 99px; margin-left: 4px; }
   .note { font-size: 0.55rem; color: var(--muted); line-height: 1.3; margin-top: 4px; }
   .tip { font-size: 0.65rem; color: var(--yellow); margin-top: 4px; }
-  .cmp-summary { background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.3); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; line-height: 1.5; margin-bottom: 10px; }
-  .cmp-summary strong { color: var(--green); font-size: 1rem; }
-  .cmp-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-  .cmp-presets button { background: var(--bg); color: var(--muted); border: 1px solid var(--border); border-radius: 99px; padding: 4px 10px; font-size: 0.68rem; cursor: pointer; }
-  .cmp-presets button:hover { color: var(--text); border-color: var(--accent); }
-  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-  @media (max-width: 900px) { .cmp-grid { grid-template-columns: 1fr; } }
-  .cmp-col { background: var(--bg); border-radius: 10px; padding: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-  .cmp-col.best { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
-  .cmp-head { display: flex; justify-content: space-between; align-items: baseline; }
-  .cmp-col .cmp-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
-  .cmp-col.best .cmp-name { color: var(--green); }
-  .cmp-rank { font-size: 0.65rem; color: var(--muted); }
-  .cmp-col .cmp-note { font-size: 0.68rem; color: var(--accent); }
-  .cmp-usable-label { font-size: 0.65rem; color: var(--muted); }
-  .cmp-col .cmp-usable { font-size: 1.6rem; font-weight: 800; color: var(--green); line-height: 1.1; }
-  .cmp-delta { font-size: 0.75rem; font-weight: 600; color: var(--yellow); }
-  .cmp-delta.base { color: var(--muted); font-weight: 400; }
-  .cmp-bar { display: flex; height: 18px; border-radius: 5px; overflow: hidden; width: 100%; }
-  .cmp-bar .seg { min-width: 2px; }
-  .cmp-sec { font-size: 0.65rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 6px; }
-  .cmp-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.75rem; padding: 2px 0; }
-  .cmp-row .k { color: var(--muted); display: flex; align-items: center; gap: 5px; }
-  .cmp-row .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: none; }
-  .cmp-row .v { font-weight: 600; }
-  .cmp-row .v.cost { color: var(--red); }
-  .cmp-row .pct { color: var(--muted); font-size: 0.65rem; margin-left: 4px; }
-  .cmp-foot { font-size: 0.65rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 6px; margin-top: auto; }
-  .cmp-badge { display: inline-block; background: var(--green); color: var(--bg); font-size: 0.6rem; font-weight: 700; padding: 1px 6px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  /* ===== 雇用形態の比較：ライトテーマの独立セクションとして全面デザイン ===== */
+  .cmp-card { background: #f8fafc; color: #0f172a; border: none; border-radius: 16px; padding: 22px; }
+  .cmp-card h2, .cmp-card label { color: #0f172a !important; }
+  .cmp-eyebrow { font-size: 0.7rem; letter-spacing: 0.14em; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .cmp-title { font-size: 1.45rem; font-weight: 800; line-height: 1.3; margin: 4px 0 4px; color: #0f172a; }
+  .cmp-sub { font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 16px; }
+  .cmp-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  @media (max-width: 700px) { .cmp-controls { grid-template-columns: 1fr; } .cmp-card { padding: 16px; } }
+  .cmp-controls label { font-size: 0.75rem; font-weight: 700; color: #334155; display: block; margin-bottom: 5px; }
+  .cmp-controls input[type="number"] { width: 100%; padding: 9px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; font-size: 1rem; font-weight: 700; outline: none; }
+  .cmp-controls input[type="number"]:focus { border-color: #16a34a; }
+  .cmp-controls .hint { font-size: 0.68rem; color: #64748b; margin-top: 5px; line-height: 1.5; }
+  .cmp-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cmp-presets span { font-size: 0.72rem; color: #64748b; align-self: center; margin-right: 2px; }
+  .cmp-presets button { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 99px; padding: 6px 12px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+  .cmp-presets button:hover { border-color: #16a34a; color: #16a34a; }
+  .cmp-verdict { background: #0f172a; color: #f1f5f9; border-radius: 14px; padding: 18px 20px; margin-bottom: 20px; }
+  .cmp-verdict .v-label { font-size: 0.72rem; letter-spacing: 0.1em; color: #94a3b8; font-weight: 700; }
+  .cmp-verdict .v-main { font-size: 1.25rem; font-weight: 800; line-height: 1.45; margin-top: 4px; }
+  .cmp-verdict .v-main .win { color: #4ade80; }
+  .cmp-verdict .v-main .big { font-size: 1.9rem; }
+  .cmp-verdict .v-sub { font-size: 0.8rem; color: #cbd5e1; margin-top: 6px; line-height: 1.6; }
+  .cmp-bars { display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px; }
+  .cmp-bar-row { display: grid; grid-template-columns: 118px 1fr 108px; gap: 12px; align-items: center; }
+  @media (max-width: 700px) { .cmp-bar-row { grid-template-columns: 1fr; gap: 4px; } }
+  .cmp-bar-name { font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+  .cmp-bar-name .rank { display: inline-block; background: #0f172a; color: #fff; font-size: 0.62rem; font-weight: 700; border-radius: 99px; padding: 1px 7px; margin-right: 6px; vertical-align: 2px; }
+  .cmp-bar-name .rank.first { background: #16a34a; }
+  .cmp-bar-note { font-size: 0.66rem; color: #64748b; font-weight: 400; margin-top: 2px; line-height: 1.4; }
+  .cmp-bar-track { display: flex; height: 30px; border-radius: 8px; overflow: hidden; background: #e2e8f0; width: 100%; }
+  .cmp-bar-track .seg { min-width: 2px; height: 100%; }
+  .cmp-bar-val { text-align: right; }
+  .cmp-bar-val .amount { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+  .cmp-bar-val .delta { font-size: 0.7rem; font-weight: 700; color: #b45309; }
+  .cmp-bar-val .delta.base { color: #94a3b8; font-weight: 400; }
+  .cmp-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.68rem; color: #475569; margin: -6px 0 18px; }
+  .cmp-legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; margin-right: 4px; }
+  .cmp-table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+  table.cmp-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.82rem; }
+  table.cmp-table th, table.cmp-table td { padding: 9px 12px; text-align: right; white-space: nowrap; }
+  table.cmp-table th:first-child, table.cmp-table td:first-child { text-align: left; color: #475569; }
+  table.cmp-table thead th { background: #f1f5f9; color: #0f172a; font-weight: 800; border-bottom: 2px solid #e2e8f0; }
+  table.cmp-table thead th .th-sub { display: block; font-size: 0.64rem; color: #64748b; font-weight: 400; margin-top: 2px; }
+  table.cmp-table tbody tr { border-bottom: 1px solid #f1f5f9; }
+  table.cmp-table tr.total td { font-weight: 800; color: #15803d; background: #f0fdf4; border-top: 2px solid #bbf7d0; font-size: 0.95rem; }
+  table.cmp-table tr.burden-total td { font-weight: 700; color: #b91c1c; }
+  table.cmp-table td.none { color: #cbd5e1; }
+  .cmp-card .note { color: #64748b; font-size: 0.68rem; line-height: 1.6; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -227,32 +246,31 @@
       <div class="opt-box purple" id="compare"></div>
     </div>
 
-    <div class="card" id="compareCard">
-      <h2>⚖️ 雇用形態の比較（同じ会社コストで）</h2>
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <div class="input-group" style="flex:1;margin:0">
+    <div class="card cmp-card" id="compareCard">
+      <div class="cmp-eyebrow">Employment forms compared</div>
+      <div class="cmp-title">同じ会社コストで、どの働き方が一番手元に残るか</div>
+      <div class="cmp-sub">会社が払う総額をそろえて、正社員・個人事業主・マイクロ法人を比べます。残るお金は「現金手取り＋経費で受け取る分＋法人に残る分」の合計です。</div>
+      <div class="cmp-controls">
+        <div>
           <label>会社の年間総コスト（万円）</label>
           <input type="number" id="companyCost" value="800" step="10">
-          <div class="hint">正社員=額面+会社負担社保 / 委託=支払報酬総額</div>
+          <div class="hint">正社員＝額面＋会社負担社保／委託＝支払報酬の総額。まずここをそろえるのが比較の前提です。</div>
         </div>
-        <div class="input-group" style="flex:1;margin:0">
-          <label>個人/法人の経費（万円）</label>
+        <div>
+          <label>経費（万円）— 個人事業主・法人のみ</label>
           <input type="number" id="personExpenses" value="0" step="10">
-          <div class="hint">個人事業主・法人のみ（正社員は対象外）。家賃・機材など個人の可処分に相当する支出を想定し、使えるお金に含める</div>
+          <div class="hint">家賃・機材など、個人の支出を会社経由で払う分。税引前で受け取れるので「使えるお金」に含めて数えます（正社員は対象外）。</div>
         </div>
       </div>
-      <div class="cmp-presets">
-        <button type="button" data-cost="1017">正社員900万円相当（コスト1,017万）</button>
+      <div class="cmp-presets"><span>よく使う例：</span>
+        <button type="button" data-cost="1017">正社員900万円相当（1,017万）</button>
         <button type="button" data-cost="1200">委託 1,200万円</button>
         <button type="button" data-cost="1320">委託 1,320万円</button>
       </div>
-      <div class="cmp-summary" id="cmpSummary"></div>
-      <div class="cmp-grid" id="cmpResult"></div>
+      <div class="cmp-verdict" id="cmpSummary"></div>
+      <div id="cmpResult"></div>
       <p class="note">
-        ※ 読み方：各カードの「使えるお金＋引かれるもの（税・社保）＝会社の年間総コスト」で統一。使えるお金の中身（現金／経費で受け取る分／法人に残る分）も分けて表示。<br>
-        ※ 所得課税・社会保険・法人税の違いにフォーカス。消費税は3形態とも除外。<br>
-        ※ 経費はメイン画面と同じく可処分として扱う。経費が増えると課税所得が減るため、個人事業主・マイクロ法人は節税分だけ使えるお金が増える。<br>
-        ※ マイクロ法人は税+社保が最小になる役員報酬を自動選択。内部留保は将来取出コスト（左スライダー）適用後で評価。<br>
+        ※ 所得課税・社会保険・法人税の違いにフォーカス。消費税は3形態とも除外。マイクロ法人は税＋社保が最小になる役員報酬を自動選択し、内部留保は将来取出コスト（左スライダー）適用後で評価。<br>
         ※ 国民年金＝2024定額。国保＝東京23区2024概算（介護分なし）。個人事業税＝第一種5%・事業主控除290万。
       </p>
     </div>
@@ -548,63 +566,87 @@ function updateExtract() {
   `;
 }
 
-// === 雇用形態の比較 描画 ===
-// 読み方を統一する: 使えるお金 + 引かれるもの(税・社保) = 会社コスト C
-// 使えるお金の中身も分ける: 現金手取り / 経費で受け取る分 / 法人に残る分(取出コスト差引後)
+// === 雇用形態の比較 描画（グランドデザイン版） ===
+// 構成: ①結論バナー ②順位バー（使えるお金 vs 引かれるもの） ③内訳テーブル
+// 全形態で「使えるお金 + 引かれるもの = 会社コスト C」に統一する。
 function updateCompare() {
   const C = parseInt($('companyCost').value) || 0;
   const ex = parseInt($('personExpenses').value) || 0;
   const futPct = parseInt($('futCost').value) || 0;
   if (C <= 0) {
-    $('cmpSummary').textContent = '会社の総コストを入力してください';
+    $('cmpSummary').innerHTML = '<div class="v-main">会社の総コストを入力してください</div>';
     $('cmpResult').innerHTML = '';
     return;
   }
   const c = compareByCost(C, ex, futPct, readOpts());
   const Cyen = C * 1e4;
-  const pct = v => (v / Cyen * 100).toFixed(1) + '%';
-  const cols = [
-    { name:'正社員', r:c.emp, note:`額面 ${fmtM(c.emp.gross)}（月 ${fmtM(c.emp.gross / 12)}）`,
-      parts:[['現金手取り', c.emp.usable, '#22c55e']],
-      costs:[['社保（労使合計）', c.emp.si, '#f59e0b'], ['所得税＋住民税', c.emp.it + c.emp.rc + c.emp.rt, '#a78bfa']] },
+  const forms = [
+    { name:'正社員', r:c.emp, note:`額面 ${fmtM(c.emp.gross)}`,
+      cash:c.emp.usable, exp:0, retained:0,
+      costs:[['社保（労使合計）', c.emp.si, '#f59e0b'], ['所得税＋住民税', c.emp.it + c.emp.rc + c.emp.rt, '#8b5cf6']] },
     { name:'個人事業主', r:c.sole, note:'青色65万控除・国民年金＋国保',
-      parts:[['現金手取り', c.sole.usable - c.sole.EX, '#22c55e'], ['経費で受け取る分', c.sole.EX, '#06b6d4']],
-      costs:[['国民年金', c.sole.nenkin, '#f472b6'], ['国民健康保険', c.sole.kokuho, '#fb923c'], ['所得税＋住民税', c.sole.it + c.sole.rc + c.sole.rt, '#a78bfa'], ['個人事業税', c.sole.bizTax, '#94a3b8']] },
-    { name:'マイクロ法人', r:c.micro, note:`役員報酬は最適形：月${c.micro.optComp}万＋賞与${c.micro.optBonus}万`,
-      parts:[['現金手取り', c.micro.ph, '#22c55e'], ['経費で受け取る分', c.micro.EX, '#06b6d4'], ['法人に残る分（取出コスト差引後）', c.micro.usable - c.micro.ph - c.micro.EX, '#0ea5e9']],
-      costs:[['社保', c.micro.st, '#f59e0b'], ['法人税', c.micro.ct, '#3b82f6'], ['所得税＋住民税', c.micro.it + c.micro.rc + c.micro.rt, '#a78bfa'], ['将来取出コスト', c.micro.futCost, '#ef4444']] },
+      cash:c.sole.usable - c.sole.EX, exp:c.sole.EX, retained:0,
+      costs:[['国民年金', c.sole.nenkin, '#ec4899'], ['国民健康保険', c.sole.kokuho, '#fb923c'], ['所得税＋住民税', c.sole.it + c.sole.rc + c.sole.rt, '#8b5cf6'], ['個人事業税', c.sole.bizTax, '#94a3b8']] },
+    { name:'マイクロ法人', r:c.micro, note:`役員報酬の最適形：月${c.micro.optComp}万＋賞与${c.micro.optBonus}万`,
+      cash:c.micro.ph, exp:c.micro.EX, retained:c.micro.usable - c.micro.ph - c.micro.EX,
+      costs:[['社保', c.micro.st, '#f59e0b'], ['法人税', c.micro.ct, '#3b82f6'], ['所得税＋住民税', c.micro.it + c.micro.rc + c.micro.rt, '#8b5cf6'], ['将来取出コスト', c.micro.futCost, '#ef4444']] },
   ];
-  const empUsable = c.emp.usable;
-  const sorted = [...cols].sort((a, b) => b.r.usable - a.r.usable);
-  const rank = new Map(sorted.map((col, i) => [col, i + 1]));
+  const emp = forms[0];
+  const sorted = [...forms].sort((a, b) => b.r.usable - a.r.usable);
   const best = sorted[0];
-  const diffBest = best.r.usable - empUsable;
-  $('cmpSummary').innerHTML = best.name === '正社員'
-    ? `会社コスト <strong>${fmtM(Cyen)}</strong> なら、<strong>正社員</strong>が一番有利です（使えるお金 ${fmtM(best.r.usable)}）。`
-    : `会社コスト <strong>${fmtM(Cyen)}</strong> なら、<strong>${best.name}</strong>が一番有利です。正社員より <strong>年 ${fmtM(diffBest)} 多く</strong>使えます（正社員 ${fmtM(empUsable)} → ${best.name} ${fmtM(best.r.usable)}）。`;
-  $('cmpResult').innerHTML = sorted.map(col => {
-    const isBest = col === best;
-    const delta = col.r.usable - empUsable;
+  const diff = best.r.usable - emp.r.usable;
+
+  // ① 結論バナー
+  $('cmpSummary').innerHTML = `
+    <div class="v-label">結論 — 会社コスト ${fmtM(Cyen)} の場合</div>
+    <div class="v-main">${best.name === '正社員'
+      ? `<span class="win">正社員</span>が一番有利 — 使えるお金 <span class="big">${fmtM(best.r.usable)}</span>`
+      : `<span class="win">${best.name}</span>が一番有利 — 正社員より年 <span class="big">${fmtM(diff)}</span> 多く使える`}</div>
+    <div class="v-sub">正社員 ${fmtM(emp.r.usable)} ／ 個人事業主 ${fmtM(forms[1].r.usable)} ／ マイクロ法人 ${fmtM(forms[2].r.usable)}（すべて使えるお金・年額）</div>`;
+
+  // ② 順位バー
+  const legend = [['使えるお金', '#16a34a'], ['社保・年金・国保', '#f59e0b'], ['所得税＋住民税', '#8b5cf6'], ['法人税', '#3b82f6'], ['その他・将来取出', '#94a3b8']];
+  const bars = sorted.map((f, i) => {
     const segs = [
-      ...col.parts.filter(([, v]) => v > 0).map(([, v, cl]) => [v, cl]),
-      ...col.costs.filter(([, v]) => v > 0).map(([, v, cl]) => [v, cl]),
-    ].map(([v, cl]) => `<div class="seg" style="width:${(v / Cyen * 100).toFixed(2)}%;background:${cl}"></div>`).join('');
-    const row = (label, v, cl, cls) => v === 0 ? '' :
-      `<div class="cmp-row"><span class="k"><span class="dot" style="background:${cl}"></span>${label}</span><span><span class="v ${cls || ''}">${fmtM(v)}</span><span class="pct">${pct(v)}</span></span></div>`;
-    return `
-    <div class="cmp-col${isBest ? ' best' : ''}">
-      <div class="cmp-head"><span class="cmp-name">${col.name}${isBest ? '<span class="cmp-badge">一番有利</span>' : ''}</span><span class="cmp-rank">${rank.get(col)}位 / 3</span></div>
-      <div class="cmp-note">${col.note}</div>
-      <div><div class="cmp-usable-label">実質使えるお金（年）</div><div class="cmp-usable">${fmtM(col.r.usable)}</div></div>
-      <div class="cmp-delta${col.name === '正社員' ? ' base' : ''}">${col.name === '正社員' ? '比較の基準' : `正社員より ${delta >= 0 ? '+' : '−'}${fmtM(Math.abs(delta))} / 年`}</div>
-      <div class="cmp-bar">${segs}</div>
-      <div class="cmp-sec">使えるお金の中身</div>
-      <div>${col.parts.map(([l, v, cl]) => row(l, v, cl)).join('')}</div>
-      <div class="cmp-sec">引かれるもの（税・社保）</div>
-      <div>${col.costs.map(([l, v, cl]) => row(l, v, cl, 'cost')).join('')}</div>
-      <div class="cmp-foot">使える ${fmtM(col.r.usable)} ＋ 引かれる ${fmtM(col.r.burden)} ＝ 会社コスト ${fmtM(Cyen)}（負担率 ${(col.r.effRate * 100).toFixed(1)}%）</div>
+      [f.r.usable, '#16a34a'],
+      ...f.costs.map(([ , v, cl]) => [v, cl === '#ec4899' || cl === '#fb923c' ? '#f59e0b' : cl === '#ef4444' ? '#94a3b8' : cl]),
+    ].filter(([v]) => v > 0).map(([v, cl]) => `<div class="seg" style="width:${(v / Cyen * 100).toFixed(2)}%;background:${cl}"></div>`).join('');
+    const d = f.r.usable - emp.r.usable;
+    return `<div class="cmp-bar-row">
+      <div class="cmp-bar-name"><span class="rank${i === 0 ? ' first' : ''}">${i + 1}位</span>${f.name}<div class="cmp-bar-note">${f.note}</div></div>
+      <div class="cmp-bar-track">${segs}</div>
+      <div class="cmp-bar-val"><div class="amount">${fmtM(f.r.usable)}</div><div class="delta${f.name === '正社員' ? ' base' : ''}">${f.name === '正社員' ? '基準' : `正社員より ${d >= 0 ? '+' : '−'}${fmtM(Math.abs(d))}`}</div></div>
     </div>`;
   }).join('');
+
+  // ③ 内訳テーブル
+  const cell = v => v === 0 ? '<td class="none">—</td>' : `<td>${fmtM(v)}</td>`;
+  const costVal = (f, label) => { const hit = f.costs.find(([l]) => l === label); return hit ? hit[1] : 0; };
+  const rows = [
+    ['現金手取り', f => f.cash],
+    ['経費で受け取る分', f => f.exp],
+    ['法人に残る分（取出コスト差引後）', f => f.retained],
+    ['社保（労使合計）', f => costVal(f, '社保（労使合計）') + costVal(f, '社保')],
+    ['国民年金', f => costVal(f, '国民年金')],
+    ['国民健康保険', f => costVal(f, '国民健康保険')],
+    ['所得税＋住民税', f => costVal(f, '所得税＋住民税')],
+    ['法人税', f => costVal(f, '法人税')],
+    ['個人事業税', f => costVal(f, '個人事業税')],
+    ['将来取出コスト', f => costVal(f, '将来取出コスト')],
+  ];
+  const table = `<div class="cmp-table-wrap"><table class="cmp-table">
+    <thead><tr><th>内訳（年額）</th>${forms.map(f => `<th>${f.name}<span class="th-sub">${f.name === '正社員' ? `額面 ${fmtM(c.emp.gross)}` : f.name === '個人事業主' ? '委託として受取' : `月${c.micro.optComp}万＋賞与${c.micro.optBonus}万`}</span></th>`).join('')}</tr></thead>
+    <tbody>
+      ${rows.map(([label, get]) => { const vs = forms.map(get); return vs.every(v => v === 0) ? '' : `<tr><td>${label}</td>${vs.map(cell).join('')}</tr>`; }).join('')}
+      <tr class="burden-total"><td>引かれるもの合計（税・社保）</td>${forms.map(f => `<td>${fmtM(f.r.burden)}</td>`).join('')}</tr>
+      <tr class="total"><td>使えるお金 合計</td>${forms.map(f => `<td>${fmtM(f.r.usable)}</td>`).join('')}</tr>
+      <tr><td>会社コスト（合計の検算）</td>${forms.map(() => `<td>${fmtM(Cyen)}</td>`).join('')}</tr>
+    </tbody></table></div>`;
+
+  $('cmpResult').innerHTML = `
+    <div class="cmp-bars">${bars}</div>
+    <div class="cmp-legend">${legend.map(([l, cl]) => `<span><i style="background:${cl}"></i>${l}</span>`).join('')}<span style="margin-left:auto">バーの長さ＝会社コスト ${fmtM(Cyen)} に対する割合</span></div>
+    ${table}`;
 }
 
 document.querySelectorAll('.cmp-presets button').forEach(b => b.addEventListener('click', () => {
