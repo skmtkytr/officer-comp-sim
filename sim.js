@@ -247,6 +247,8 @@ function findOpt(rv,ex,futPct,deemedRate,taxInclusive,opts={}) {
 //   税負担の違い（所得課税・社会保険・法人税）にフォーカスするため、
 //   消費税は3形態とも除外する。マイクロ法人の内部留保は
 //   将来取出コスト（futPct）適用後で評価する。
+//   経費（個人事業主・マイクロ法人のみ）は家賃・機材など個人の可処分に
+//   相当する支出を前提とし、メインの sim と同様に「実質使えるお金」に含める。
 // ============================================================
 
 // 国民年金（定額・2024: 16,980円/月）
@@ -285,6 +287,9 @@ function simEmployee(cWan, opts = {}) {
 }
 
 // 個人事業主: 会社コスト C(万) を全額 業務委託費として受取
+//   経費 EX は家賃・機材など個人の可処分に相当する支出を前提とする（メインの sim と同じ扱い）。
+//   経費として受け取る価値は EX そのものなので、usable は現金を数える C - EX - burden ではなく
+//   価値ベースの C - burden とする。EX が増えると課税所得が減り、節税分だけ usable が増える。
 function simSoleProprietor(cWan, exWan) {
   const C = cWan * 1e4;
   const EX = (exWan || 0) * 1e4;
@@ -297,7 +302,7 @@ function simSoleProprietor(cWan, exWan) {
   const socialDed = nenkin + kokuhoIns;               // 社会保険料控除（全額控除）
   const { tp, it, rc, rt } = personalTaxes(afterAoiro, socialDed);
   const burden = it + rc + rt + nenkin + kokuhoIns + bizTax;
-  const usable = C - EX - burden;
+  const usable = C - burden; // 経費 EX は可処分として受け取る価値（メイン sim の usable と同じ）
   return { type: 'sole', C, EX, bizIncome, aoiro, nenkin, kokuho: kokuhoIns, bizTax, tp, it, rc, rt, burden, usable, effRate: burden / C };
 }
 
@@ -308,7 +313,7 @@ function simMicroCorp(cWan, exWan, futPct, opts = {}) {
   const C = r.R;
   const EX = (exWan || 0) * 1e4;
   const burden = r.ct + r.it + r.rc + r.rt + r.st + r.futCost;
-  const usable = C - EX - burden;
+  const usable = C - burden; // = r.usable。経費 EX は可処分として受け取る価値（メイン sim と同じ）
   return { type: 'micro', C, EX, optComp: opt.c, optBonus: opt.b, ct: r.ct, st: r.st, it: r.it, rc: r.rc, rt: r.rt, cr: r.cr, futCost: r.futCost, ph: r.ph, burden, usable, effRate: burden / C };
 }
 

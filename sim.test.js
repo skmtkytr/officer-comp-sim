@@ -226,8 +226,8 @@ describe("simEmployee（正社員）", () => {
 describe("simSoleProprietor（個人事業主）", () => {
   const r = simSoleProprietor(800, 0);
 
-  test("実質使えるお金 = 会社コスト − 経費 − 負担", () => {
-    expect(r.usable).toBeCloseTo(r.C - r.EX - r.burden, 5);
+  test("実質使えるお金 = 会社コスト − 負担（経費は可処分として含む）", () => {
+    expect(r.usable).toBeCloseTo(r.C - r.burden, 5);
   });
 
   test("負担 = 所得税+復興+住民税 + 国民年金 + 国保 + 事業税", () => {
@@ -261,8 +261,13 @@ describe("simMicroCorp（マイクロ法人）", () => {
     expect(r.optComp).toBeLessThanOrEqual(200);
   });
 
-  test("実質使えるお金 = 会社コスト − 経費 − 負担", () => {
-    expect(r.usable).toBeCloseTo(r.C - r.EX - r.burden, 5);
+  test("実質使えるお金 = 会社コスト − 負担（経費は可処分として含む）", () => {
+    expect(r.usable).toBeCloseTo(r.C - r.burden, 5);
+  });
+
+  test("マイクロ法人の usable は同条件の sim の usable と一致する", () => {
+    const direct = sim(800, r.EX / 1e4, r.optComp, r.optBonus, 20, -1, false);
+    expect(r.usable).toBeCloseTo(direct.usable, 5);
   });
 
   test("負担 = 法人税 + 所得税+復興+住民税 + 社保 + 将来取出コスト", () => {
@@ -300,11 +305,13 @@ describe("compareByCost（3形態の同時比較）", () => {
     }
   });
 
-  test("経費を増やすと個人・法人とも使えるお金は減る（支出のため）", () => {
+  test("経費を増やすと個人・法人とも使えるお金は増える（経費は可処分＋節税のため）", () => {
     const c0 = compareByCost(800, 0, 20);
     const c1 = compareByCost(800, 100, 20);
-    expect(c1.sole.usable).toBeLessThan(c0.sole.usable);
-    expect(c1.micro.usable).toBeLessThan(c0.micro.usable);
+    expect(c1.sole.usable).toBeGreaterThan(c0.sole.usable);
+    expect(c1.micro.usable).toBeGreaterThan(c0.micro.usable);
+    // 正社員は経費の対象外なので変わらない
+    expect(c1.emp.usable).toBeCloseTo(c0.emp.usable, 5);
   });
 });
 
